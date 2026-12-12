@@ -17,15 +17,17 @@ public class ServiceRecord {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    private LocalDate serviceDate;
+    private String serviceName;
+
+    private String notes;
+
+    private int durationMinutes;
+
+    private LocalDate recordedDate;
 
     @ManyToOne
     @JoinColumn(name = "booking_id")
     private Booking booking;
-
-    @ManyToOne
-    @JoinColumn(name = "salon_service_id")
-    private SalonService salonService;
 
     public ServiceRecord() {
     }
@@ -38,12 +40,36 @@ public class ServiceRecord {
         this.id = id;
     }
 
-    public LocalDate getServiceDate() {
-        return serviceDate;
+    public String getServiceName() {
+        return serviceName;
     }
 
-    public void setServiceDate(LocalDate serviceDate) {
-        this.serviceDate = serviceDate;
+    public void setServiceName(String serviceName) {
+        this.serviceName = serviceName;
+    }
+
+    public String getNotes() {
+        return notes;
+    }
+
+    public void setNotes(String notes) {
+        this.notes = notes;
+    }
+
+    public int getDurationMinutes() {
+        return durationMinutes;
+    }
+
+    public void setDurationMinutes(int durationMinutes) {
+        this.durationMinutes = durationMinutes;
+    }
+
+    public LocalDate getRecordedDate() {
+        return recordedDate;
+    }
+
+    public void setRecordedDate(LocalDate recordedDate) {
+        this.recordedDate = recordedDate;
     }
 
     public Booking getBooking() {
@@ -52,13 +78,5 @@ public class ServiceRecord {
 
     public void setBooking(Booking booking) {
         this.booking = booking;
-    }
-
-    public SalonService getSalonService() {
-        return salonService;
-    }
-
-    public void setSalonService(SalonService salonService) {
-        this.salonService = salonService;
     }
 }

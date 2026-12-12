@@ -81,7 +81,7 @@ public class BookingController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(result);
         }
 
-        if (result.equals("Cannot delete a booking that has service records")) {
+        if (result.equals("That booking has service records, delete them first")) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(result);
         }
 
@@ -125,29 +125,28 @@ public class BookingController {
 
     @PatchMapping("/cancel-day")
     public ResponseEntity<String> cancelBookingsForStylistOnDate(
-        @RequestParam UUID stylistId,
-        @RequestParam LocalDate date) {
-            String result = bookingService.cancelBookingsForStylistOnDate(stylistId, date);
-            return ResponseEntity.ok(result);
-        }
+            @RequestParam UUID stylistId,
+            @RequestParam LocalDate date) {
 
+        String result = bookingService.cancelBookingsForStylistOnDate(stylistId, date);
+        return ResponseEntity.ok(result);
+    }
 
     @GetMapping("/page")
     public ResponseEntity<Page<Booking>> getBookingsPage(
-        @RequestParam(defaultValue = "0") int page,
-        @RequestParam(defaultValue = "5") int size,
-        @RequestParam(defaultValue = "bookingDate,desc") String sort) {
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size,
+            @RequestParam(defaultValue = "bookingDate,desc") String sort) {
 
-            String[] sortDetails = sort.split(",");
+        String[] sortDetails = sort.split(",");
 
-            String sortField = sortDetails[0];
-            Sort.Direction direction = sortDetails.length > 1
-            ? Sort.Direction.fromString(sortDetails[1])
-            : Sort.Direction.ASC;
+        String sortField = sortDetails[0];
+        Sort.Direction direction = sortDetails.length > 1
+                ? Sort.Direction.fromString(sortDetails[1])
+                : Sort.Direction.ASC;
 
-            Pageable pageable = PageRequest.of(page, size, Sort.by(direction, sortField));
+        Pageable pageable = PageRequest.of(page, size, Sort.by(direction, sortField));
 
-            return ResponseEntity.ok(bookingService.getBookingsPage(pageable));
-        }
+        return ResponseEntity.ok(bookingService.getBookingsPage(pageable));
+    }
 }
-

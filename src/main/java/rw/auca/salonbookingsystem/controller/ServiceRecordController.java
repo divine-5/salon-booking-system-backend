@@ -20,29 +20,27 @@ public class ServiceRecordController {
     }
 
     @PostMapping("/save")
-    public ResponseEntity<String> save(@RequestBody ServiceRecord serviceRecord) {
+    public ResponseEntity<String> save(
+            @RequestBody ServiceRecord serviceRecord,
+            @RequestParam UUID bookingId) {
 
-        String result = serviceRecordService.save(serviceRecord);
+        String result = serviceRecordService.save(serviceRecord, bookingId);
 
-        if (result.equals("The booking with that id does not exist") ||
-                result.equals("That salon service does not exist")) {
+        if (result.equals("The booking with that id does not exist")) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(result);
         }
 
-        if (result.equals("Service records can only be saved for served bookings")) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(result);
-        }
-
-        if (!result.equals("Service record saved successfully")) {
+        if (result.equals("Service records are only for SERVED bookings")) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(result);
         }
 
         return ResponseEntity.status(HttpStatus.CREATED).body(result);
     }
 
-    @GetMapping("/by-customer-phone")
+    @GetMapping("/customer/{phone}")
     public ResponseEntity<List<ServiceRecord>> getByCustomerPhone(
-            @RequestParam String phone) {
+            @PathVariable String phone) {
+
         return ResponseEntity.ok(serviceRecordService.getByCustomerPhone(phone));
     }
 
